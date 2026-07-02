@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنما طراحی تصاویر محصول - ادمین پلاس</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --wp-blue: #2271b1;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            line-height: 1.9;
+            color: #333;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            margin-top: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: "📌";
+        }
+
+        h3 {
+            color: var(--primary-color);
+            border-right: 4px solid var(--accent-color);
+            padding-right: 10px;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+        .info-box {
+            background-color: #f4f6f7;
+            border: 1px dashed #bdc3c7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .danger-box {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        ul {
+            padding-right: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .specs {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .spec-item {
+            background: #eef2f3;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .sample-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .sample-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .sample-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .sample-card .caption {
+            padding: 12px;
+            background: #f8f9fa;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 13px;
+        }
+
+        .icon-sample img {
+            height: 150px;
+            object-fit: contain;
+            background: #f8f9fa;
+            padding: 10px;
+        }
+
+        .cover-sample img {
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .infographic-sample img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #fff;
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px;
+            text-align: right;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .visual-example {
+            border: 2px dashed var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .visual-example h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .btn-sample {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .btn-sample:hover {
+            background: #1a252f;
+            text-decoration: none;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: var(--wp-blue);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background: #135e96;
+            text-decoration: none;
+        }
+
+        .text-requirements {
+            background: #fff;
+            border: 3px solid #2c3e50;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .text-requirements h4 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .text-box {
+            background: #f8f9fa;
+            border: 2px solid #2c3e50;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        .text-box strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #7f8c8d;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .product-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .product-info h3 {
+            color: white;
+            border-right: none;
+            padding-right: 0;
+            margin-top: 0;
+        }
+
+        .intro-text {
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>راهنما طراحی تصاویر محصول</h1>
+    </header>
+
+    <p class="intro-text">فریلنسر گرامی، لطفاً پیش از شروع طراحی، این سند را با دقت مطالعه فرمایید. تمامی ابعاد، قوانین، <strong>متون دقیق</strong> و استانداردهای مارکت‌پلیس «راست‌چین» در این فایل لحاظ شده است. <strong>نمونه‌های تصویری استاندارد در انتهای هر بخش قرار داده شده‌اند و با کلیک روی هر تصویر می‌توانید نسخه کامل و بزرگ آن را مشاهده کنید.</strong> رعایت دقیق این موارد برای تأیید شدن محصول در سایت الزامی است.</p>
+
+    <!-- اطلاعات محصول -->
+    <div class="product-info">
+        <h3>📦 معرفی محصول</h3>
+        <p><strong>نام محصول:</strong> ادمین‌ پلاس | شخصی‌سازی و مدیریت پیشخوان وردپرس</p>
+        <p style="margin-top: 15px;"><strong>افزونه مدیریت پیشخوان وردپرس</strong> یک راهکار جامع برای شخصی‌سازی، برندینگ و مدیریت پنل مدیریت وردپرس است که به شما اجازه می‌دهد بدون حتی یک خط کدنویسی، پیشخوان سایت را دقیقاً مطابق سلیقه و هویت برند خود طراحی کنید.</p>
+        <p>با این افزونه می‌توانید تمامی رنگ‌های پیشخوان، منوها، دکمه‌ها، متن‌ها، پس‌زمینه‌ها و سایر اجزای رابط کاربری را به‌صورت کامل تغییر دهید، از میان بیش از ۳۰ پریست حرفه‌ای رنگی انتخاب کنید یا رنگ‌بندی اختصاصی خود را با پیش‌نمایش زنده بسازید. همچنین با بیش از ۷۰ فونت فارسی و امکان بارگذاری فونت اختصاصی، ظاهر پنل مدیریت را کاملاً شخصی‌سازی کنید.</p>
+    </div>
+
+    <!-- دانلود افزونه -->
+    <div class="success-box" style="text-align: center;">
+        <h3 style="margin-top: 0; color: #155724;">📥 دانلود افزونه برای مشاهده اسکرین‌شات‌ها</h3>
+        <p>برای طراحی اینفوگرافیک، لطفاً افزونه را دانلود و در وردپرس نصب کنید تا با محیط و امکانات آن آشنا شوید و از اسکرین‌شات‌های واقعی استفاده کنید:</p>
+        <a href="https://uploadkon.ir/uploads/e71202_26wordpress-dashboard-manager.zip" target="_blank" class="btn-download">📥 دانلود افزونه ادمین پلاس</a>
+    </div>
+
+    <!-- قوانین کلی -->
+    <h2>قوانین کلی و الزامات پایه</h2>
+    <div class="danger-box">
+        ⛔ ممنوعیت مطلق استفاده از هوش مصنوعی (AI): استفاده از تصاویر آماده، طرح‌های تکراری، خروجی مستقیم هوش مصنوعی یا طرح‌هایی که ردپای AI در آن‌ها مشخص باشد (مثل دست‌های عجیب، المان‌های بی‌ربط و ترکیب‌بندی غیرطبیعی) به شدت ممنوع است. در صورت مشاهده، محصول توسط راست‌چین رد خواهد شد.
+    </div>
+    
+    <h3>رنگ‌بندی و هویت بصری</h3>
+    <ul>
+        <li>حتماً در طراحی از رنگ‌های لایت، ملایم و چشم‌نواز استفاده شود (نه بیش‌ازحد بیرنگ و خنثی، و نه بیش‌ازحد جیغ و نئونی).</li>
+        <li>برای این محصول، استفاده از رنگ آبی وردپرس (#2271b1) و رنگ‌های هماهنگ با آن توصیه می‌شود.</li>
+    </ul>
+
+    <h3>استانداردهای کیفی</h3>
+    <ul>
+        <li>طراحی باید کاملاً اختصاصی، حرفه‌ای، خوانا و متناسب با هویت همان محصول باشد.</li>
+        <li>تصاویر باید ظاهر طبیعی، ترکیب‌بندی درست، کیفیت بالا و هویت بصری انسانی داشته باشند.</li>
+        <li>استفاده از تصاویر عمومی، نامرتبط، تکراری (Stock) یا بدون ارتباط مستقیم با محصول مجاز نیست.</li>
+        <li>تمامی متون استفاده شده در تصاویر باید به زبان <strong>فارسی روان و صحیح</strong> باشند.</li>
+        <li><strong>استفاده از لوگوی وردپرس در طراحی کاور الزامی است</strong> و باید به‌گونه‌ای باشد که با موضوع محصول (مدیریت پیشخوان) هماهنگی کامل داشته باشد.</li>
+    </ul>
+
+   
+
+    <!-- آیکون -->
+    <h2>۱. طراحی آیکون محصول</h2>
+    <div class="specs">
+        <span class="spec-item">ابعاد: 320×320 پیکسل</span>
+        <span class="spec-item">کیفیت: رتینا (Retina)</span>
+        <span class="spec-item">فرمت: PNG یا JPG</span>
+    </div>
+
+    <h3>الزامات:</h3>
+    <ul>
+        <li>استفاده از <strong>عنوان فارسی</strong> محصول در آیکون الزامی است.</li>
+        <li>به هیچ وجه از اسکرین‌شات، عکس واقعی و یا درج ورژن (مثل v1.0) در طراحی آیکون استفاده <strong>نکنید</strong>.</li>
+        <li>استفاده از کلمات مخفف و انگلیسی رایج مانند <strong>WP</strong> (به جای کلمه طولانی وردپرس)، HTML و غیره.</li>
+    </ul>
+
+    <!-- متن دقیق آیکون -->
+    <div class="text-requirements">
+        <h4>✍️ متون دقیق برای استفاده در آیکون:</h4>
+        <div class="text-box">
+            <strong>عنوان اصلی:</strong>
+            ادمین‌ پلاس
+        </div>
+        <div class="text-box">
+            <strong>زیر عنوان:</strong>
+            مدیریت پیشخوان وردپرس
+        </div>
+        <div class="text-box">
+            <strong>نکته مهم:</strong>
+            حتماً از کلمه مخفف <strong>"WP"</strong> در طراحی استفاده شود (مثلاً در کنار عنوان یا به‌صورت گرافیکی)
+        </div>
+    </div>
+
+    <div class="visual-example">
+        <h4>🎨 نمونه‌های استاندارد آیکون (برای مشاهده کامل، روی تصاویر کلیک کنید)</h4>
+        
+        <div class="sample-gallery icon-sample">
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2021/11/39999_135502694b7d683433ab15915.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2021/11/39999_135502694b7d683433ab15915.png" alt="نمونه آیکون ۱">
+                <div class="caption">نمونه آیکون ۱</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2021/11/72828_3bcc116d5213b920ff5cb6ef4.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2021/11/72828_3bcc116d5213b920ff5cb6ef4.png" alt="نمونه آیکون ۲">
+                <div class="caption">نمونه آیکون ۲</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2021/11/56042_85e886167805ba6e92b8a21cc.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2021/11/56042_85e886167805ba6e92b8a21cc.png" alt="نمونه آیکون ۳">
+                <div class="caption">نمونه آیکون ۳</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/icons/2020/10/31331_0d56ddc51e0f71d4fa5962574.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/icons/2020/10/31331_0d56ddc51e0f71d4fa5962574.png" alt="نمونه آیکون ۴">
+                <div class="caption">نمونه آیکون ۴</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/icons/2020/09/75319_5d9e6bf56905fea0a044797bb-1.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/icons/2020/09/75319_5d9e6bf56905fea0a044797bb-1.png" alt="نمونه آیکون ۵">
+                <div class="caption">نمونه آیکون ۵</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/icons/2020/10/26679_a9cc42aefd8d37071fc9a6f2e-2.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/icons/2020/10/26679_a9cc42aefd8d37071fc9a6f2e-2.png" alt="نمونه آیکون ۶">
+                <div class="caption">نمونه آیکون ۶</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/icons/2020/09/486_5b68eed21895b52c683db4779-1.png', '_blank')">
+                <img src="https://files.rtl-theme.com/products/icons/2020/09/486_5b68eed21895b52c683db4779-1.png" alt="نمونه آیکون ۷">
+                <div class="caption">نمونه آیکون ۷</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- کاور -->
+    <h2>۲. طراحی کاور محصول</h2>
+    <div class="specs">
+        <span class="spec-item">ابعاد: 2100×1040 پیکسل (افقی)</span>
+        <span class="spec-item">کیفیت: رتینا (Retina)</span>
+    </div>
+
+    <h3>الزامات:</h3>
+    <ul>
+        <li>نسبت استاندارد استفاده از تصویر و متن در کاور باید <strong>۶۰/۴۰</strong> یا <strong>۵۰/۵۰</strong> باشد.</li>
+        <li>سبک طراحی باید <strong>«کاور ویژگی‌های کلیدی همراه با المان‌های مرتبط»</strong> باشد.</li>
+        <li>از وکتورهای بسیار بزرگ و بی‌ربط به موضوع استفاده نشود.</li>
+        <li><strong>استفاده از لوگوی وردپرس در طراحی کاور الزامی است</strong> و باید به‌گونه‌ای باشد که با موضوع محصول (مدیریت پیشخوان) هماهنگی کامل داشته باشد.</li>
+        <li>متن‌ها باید کوتاه، واضح، در قالب <strong>عنوان (Title)</strong> و کاملاً قابل فهم باشند.</li>
+    </ul>
+
+    <!-- متن دقیق کاور -->
+    <div class="text-requirements">
+        <h4>✍️ متون دقیق برای استفاده در کاور:</h4>
+        <div class="text-box">
+            <strong>عنوان اصلی:</strong>
+            ادمین‌ پلاس
+        </div>
+        <div class="text-box">
+            <strong>زیر عنوان:</strong>
+            شخصی‌سازی و مدیریت پیشخوان وردپرس
+        </div>
+        <div class="text-box">
+            <strong>متن توضیحات (ویژگی‌های کلیدی):</strong>
+            <ul style="margin: 10px 0; padding-right: 20px;">
+                <li>طراحی نامحدود رنگ های پیشخوان با بیش از ۳۰ رنگ بندی آماده و پیش نمایش زنده</li>
+                <li>شخصی سازی کامل فونت پیشخوان با بیش از ۷۰ فونت فارسی و امکان افزودن فونت اختصاصی</li>
+                <li>برندینگ کامل وردپرس با لوگو، نوار مدیریت، فوتر و صفحه ورود اختصاصی</li>
+                <li>پایش سلامت سایت، وضعیت سرور، پایگاه داده و شناسایی مشکلات احتمالی</li>
+                <li>مدیریت منوهای پیشخوان و کنترل دقیق دسترسی کاربران بر اساس نقش کاربری</li>
+            </ul>
+        </div>
+        <div class="text-box">
+            <strong>نکته مهم:</strong>
+            حتماً از <strong>لوگوی وردپرس</strong> در طراحی استفاده شود و متناسب با محصول (مدیریت پیشخوان) باشد.
+        </div>
+    </div>
+
+    <div class="visual-example">
+        <h4>🖼️ نمونه‌های استاندارد کاور محصول (برای مشاهده کامل، روی تصاویر کلیک کنید)</h4>
+        
+        <div class="sample-gallery cover-sample">
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2022/04/97887_ea31880b93897a6937e78cc52.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2022/04/97887_ea31880b93897a6937e78cc52.jpg" alt="نمونه کاور ۱">
+                <div class="caption">نمونه کاور ۱</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2021/11/44420_d5614372d66059552ab7abab5.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2021/11/44420_d5614372d66059552ab7abab5.jpg" alt="نمونه کاور ۲">
+                <div class="caption">نمونه کاور ۲</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/content/2021/11/53495_0a9e3bb992e9d543666074396.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/products/content/2021/11/53495_0a9e3bb992e9d543666074396.jpg" alt="نمونه کاور ۳">
+                <div class="caption">نمونه کاور ۳</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/covers/2020/10/22104_e2e1c0bdb25753647ae3ac994-2.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/products/covers/2020/10/22104_e2e1c0bdb25753647ae3ac994-2.jpg" alt="نمونه کاور ۴">
+                <div class="caption">نمونه کاور ۴</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/products/covers/2020/09/21771_3f65f963fb70b2b8deda77f9d.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/products/covers/2020/09/21771_3f65f963fb70b2b8deda77f9d.jpg" alt="نمونه کاور ۵">
+                <div class="caption">نمونه کاور ۵</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/attachments/2021/09/109b6f0097ce3203f33a09391ff36555003f9146809bdb-1050x520.png', '_blank')">
+                <img src="https://files.rtl-theme.com/attachments/2021/09/109b6f0097ce3203f33a09391ff36555003f9146809bdb-1050x520.png" alt="نمونه کاور ۶">
+                <div class="caption">نمونه کاور ۶</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/attachments/2021/06/63fe06eaf9b59213f6f5df79f6b93e938ada057414701b-1020x520.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/attachments/2021/06/63fe06eaf9b59213f6f5df79f6b93e938ada057414701b-1020x520.jpg" alt="نمونه کاور ۷">
+                <div class="caption">نمونه کاور ۷</div>
+            </div>
+            <div class="sample-card" onclick="window.open('https://files.rtl-theme.com/attachments/2021/01/5115dd19077779f58aee0a53231cf4f39408b1d265f6cb-1020x520.jpg', '_blank')">
+                <img src="https://files.rtl-theme.com/attachments/2021/01/5115dd19077779f58aee0a53231cf4f39408b1d265f6cb-1020x520.jpg" alt="نمونه کاور ۸">
+                <div class="caption">نمونه کاور ۸</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- اینفوگرافیک -->
+    <h2>۳. طراحی اینفوگرافیک</h2>
+    <div class="specs">
+        <span class="spec-item">عرض: دقیقاً 960 پیکسل</span>
+        <span class="spec-item">حجم فایل: زیر 1 مگابایت</span>
+        <span class="spec-item">ارتفاع: شناور (بر اساس محتوا)</span>
+    </div>
+
+    <div class="info-box">
+        💡 <strong>هدف اینفوگرافیک:</strong> کاربر بدون نیاز به خواندن متن طولانی، با یک نگاه تصویر کلی از محصول، کاربردها و ویژگی‌های آن را درک کند.
+    </div>
+
+    <h3>الزامات:</h3>
+    <ul>
+        <li><strong>استفاده از اسکرین‌شات‌های واقعی از افزونه ادمین پلاس الزامی است.</strong> لطفاً افزونه را دانلود و نصب کنید تا از تصاویر واقعی محیط افزونه استفاده کنید.</li>
+        <li>تمام ویژگی‌های محصول باید به صورت <strong>لیست خطی و منظم</strong> آورده شوند.</li>
+        <li><strong>فقط عنوان ویژگی‌ها</strong> نوشته شود (به هیچ وجه توضیح اضافه یا شرح جزئیات در این بخش قرار نگیرد).</li>
+        <li>هر بخش از اینفوگرافیک باید با یک اسکرین‌شات حرفه‌ای از همان بخش در افزونه همراه باشد (مشابه نمونه الگو).</li>
+    </ul>
+
+    <div class="warning-box">
+        ⚠️ <strong>راهنمای طراحی اینفوگرافیک:</strong><br>
+        ۱. افزونه را از لینک بالا دانلود و در وردپرس نصب کنید<br>
+        ۲. از بخش‌های مختلف افزونه (رنگ‌بندی، فونت، لوگو، منوها، سلامت سایت و...) اسکرین‌شات بگیرید<br>
+        ۳. اسکرین‌شات‌ها را به‌صورت حرفه‌ای و مشابه نمونه الگو در اینفوگرافیک قرار دهید<br>
+        ۴. برای هر اسکرین‌شات، عنوان بخش را به‌صورت کوتاه بنویسید (بدون توضیح اضافه)
+    </div>
+
+    <div class="visual-example">
+        <h4>📊 نمونه استاندارد اینفوگرافیک (برای مشاهده کامل، روی تصویر کلیک کنید)</h4>
+        <div class="infographic-sample" onclick="window.open('https://content-media.rtlcdn.com/post-305659/7526a39700cf04527707229f3126744f5d809249b61de3.jpg', '_blank')">
+            <img src="https://content-media.rtlcdn.com/post-305659/7526a39700cf04527707229f3126744f5d809249b61de3.jpg" 
+                 alt="نمونه اینفوگرافیک استاندارد راست‌چین">
+            <p style="font-size: 12px; color: #7f8c8d; margin-top: 10px;">🔍 کلیک کنید برای مشاهده تصویر کامل</p>
+        </div>
+    </div>
+
+    <!-- جدول مقایسه‌ای -->
+    <h2>📋 جدول خلاصه استانداردها</h2>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>نوع تصویر</th>
+                <th>ابعاد</th>
+                <th>الزامات کلیدی</th>
+                <th>متن‌ها</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>آیکون</strong></td>
+                <td>320×320 پیکسل</td>
+                <td>عنوان فارسی، بدون اسکرین‌شات، استفاده از WP</td>
+                <td>ادمین‌ پلاس<br>مدیریت پیشخوان وردپرس</td>
+            </tr>
+            <tr>
+                <td><strong>کاور</strong></td>
+                <td>2100×1040 پیکسل</td>
+                <td>نسبت ۶۰/۴۰ یا ۵۰/۵۰، لوگوی وردپرس، متن کوتاه</td>
+                <td>ادمین‌ پلاس<br>شخصی‌سازی و مدیریت پیشخوان وردپرس<br>+ ۵ ویژگی کلیدی</td>
+            </tr>
+            <tr>
+                <td><strong>اینفوگرافیک</strong></td>
+                <td>عرض 960 پیکسل<br>حجم زیر 1MB</td>
+                <td>اسکرین‌شات از افزونه، لیست خطی ویژگی‌ها</td>
+                <td>عنوان بخش‌ها (بدون توضیح)<br>مشابه نمونه الگو</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- تحویل -->
+    <h2>۴. نحوه تحویل و خروجی‌ها</h2>
+    <ul>
+        <li>لطفاً تمامی فایل‌ها را در ابعاد ذکر شده و با فرمت <strong>PNG</strong> (برای حفظ کیفیت) و <strong>JPG</strong> (برای کاهش حجم اینفوگرافیک) خروجی بگیرید.</li>
+        <li>برای هر تصویر، خروجی نهایی + فایل لایه باز (<strong>PSD یا AI</strong>) تحویل داده شود.</li>
+        <li>یک مرتبه نیاز به ویرایش شاید داشته باشه هر دیزاین.</li>
+        <li><strong>برای طراحی اینفوگرافیک، حتماً افزونه را دانلود و نصب کنید تا با محیط آن آشنا شوید.</strong></li>
+    </ul>
+
+    <div class="footer">
+        <p>با تشکر از دقت و حرفه‌ای بودن شما | در صورت وجود هرگونه ابهام، پیش از شروع طراحی حتماً هماهنگ کنید.</p>
+    </div>
+</div>
+
+</body>
+</html>
